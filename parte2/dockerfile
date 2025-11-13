@@ -1,0 +1,20 @@
+# Etapa base: usamos una imagen oficial de Node.js (versión ligera)
+FROM node:20-alpine
+
+# Definimos el directorio de trabajo dentro del contenedor
+WORKDIR /app
+
+# Copiamos package.json y package-lock.json primero (para aprovechar el cache de Docker)
+COPY package*.json ./
+
+# Instalamos las dependencias del proyecto
+RUN npm install
+
+# Copiamos todo el resto del proyecto al contenedor
+COPY . .
+
+# Exponemos el puerto donde Vite sirve la app
+EXPOSE 5173
+
+# Comando para arrancar la app en modo desarrollo escuchando en todas las interfaces
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]

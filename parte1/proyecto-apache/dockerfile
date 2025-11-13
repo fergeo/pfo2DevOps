@@ -1,0 +1,19 @@
+# Dockerfile: imagen basada en php:8.2-apache que copia el sitio
+FROM php:8.2-apache
+
+# Puerto por defecto (80) ya expuesto por la imagen base
+WORKDIR /var/www/html
+
+# Copiamos el contenido de la carpeta local al contenedor
+# (cuando hagas docker build, ejecutalo desde la carpeta que contiene index.php)
+COPY . /var/www/html
+
+# Habilitar mysqli
+RUN docker-php-ext-install mysqli \
+ && docker-php-ext-enable mysqli
+
+# Ajuste de permisos (opcional, mejora compatibilidad)
+RUN chown -R www-data:www-data /var/www/html
+
+# Comando por defecto (heredado de la imagen php:apache)
+CMD ["apache2-foreground"]

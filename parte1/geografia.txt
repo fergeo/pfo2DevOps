@@ -1,0 +1,27 @@
+CREATE DATABASE geogradia;
+
+USE geogragia;
+
+CREATE TABLE paises (
+	idPaises INT(10) AUTO_INCREMENT PRIMARY KEY,
+	nombre VARCHAR(100),
+	superficie DECIMAL(10,2),
+	capital VARCHAR(100),
+	poblacion BIGINT,
+	cantEstados INT
+);
+
+INSERT INTO paises (nombre, superficie, capital, poblacion, cantEstados) VALUES
+('Argentina', 2780400.00, 'Buenos Aires', 46000000, 23),
+('Brasil', 8515767.00, 'Brasilia', 213000000, 26),
+('Chile', 756102.00, 'Santiago', 19000000, 16),
+('Uruguay', 176215.00, 'Montevideo', 3500000, 19),
+('Paraguay', 406752.00, 'Asuncion', 7200000, 17),
+('Peru', 1285216.00, 'Lima', 33000000, 25),
+('Bolivia', 1098581.00, 'Sucre', 12000000, 9),
+('Colombia', 1141748.00, 'Bogota', 52000000, 32),
+('Venezuela', 916445.00, 'Caracas', 28000000, 23),
+('Ecuador', 283561.00, 'Quito', 18000000, 24);
+
+
+
